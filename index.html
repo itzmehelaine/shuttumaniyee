@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Surprise Website</title>
+<style>
+  body,html{
+    margin:0; padding:0;
+    background:#7cc6e6;
+    color:white;
+    font-family: "Poppins", sans-serif;
+    height:100vh;
+    overflow:hidden;
+    text-align:center;
+  }
+
+  .slide{
+    display:none;
+    height:100vh;
+    width:100vw;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+  }
+  .active{ display:flex; }
+
+  button{
+    background:#ffcce5;
+    border:none;
+    padding:15px 25px;
+    border-radius:20px;
+    font-size:20px;
+    cursor:pointer;
+    margin-top:20px;
+  }
+
+  /* Fireworks Animation */
+  .firework{
+    position:absolute;
+    bottom:0;
+    width:3px;
+    height:10px;
+    background:white;
+    animation:up 2s infinite ease-in;
+  }
+  @keyframes up{
+    0%{ transform: translateY(0) scale(1); opacity:1; }
+    100%{ transform: translateY(-100vh) scale(0.2); opacity:0; }
+  }
+
+  /* Lip prints */
+  .lips{
+    font-size:50px;
+    animation: pop 1s infinite alternate;
+  }
+  @keyframes pop{
+    0%{ transform:scale(1); opacity:1; }
+    100%{ transform:scale(1.4); opacity:0.6; }
+  }
+
+  .box{
+    padding:20px 30px;
+    background:#ffcce5;
+    border-radius:20px;
+    margin:20px;
+    font-size:30px;
+    color:white;
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDES -->
+
+<div class="slide active" id="s1">
+  <h1>🎇 Surprise Website 🎇</h1>
+  <button onclick="next('s1','s2')" style="background:#add8e6;">surprisee</button>
+</div>
+
+<div class="slide" id="s2">
+  <div class="box" style="background:#ffb6c1;">happy new year my shuttumaniiii</div>
+  <button onclick="next('s2','s3')">heheh</button>
+  <button onclick="next('s2','s4')">no</button>
+</div>
+
+<div class="slide" id="s3">
+  <h1>shyo nte cutie pie</h1>
+  <button onclick="next('s3','s5')">next</button>
+</div>
+
+<div class="slide" id="s4">
+  <h1>patti thirich poda</h1>
+  <button onclick="next('s4','s2')">previous slide</button>
+</div>
+
+<div class="slide" id="s5" style="background:#ffec8b;">
+  <h1 style="color:white;">happy new year my shuttumani<br>i love you sosososoooo much</h1>
+  <button onclick="next('s5','s6')">next</button>
+</div>
+
+<div class="slide" id="s6">
+  <div class="box">forever</div>
+  <div class="box" onclick="next('s6','s7')" style="cursor:pointer; font-weight:bold;">FOREVER</div>
+  <button onclick="next('s6','s8')">forever (small)</button>
+</div>
+
+<div class="slide" id="s7">
+  <h1>WILL YOU MARRY ME SHUTTU?</h1>
+  <button onclick="next('s7','s9')">yes</button>
+  <button onclick="next('s7','s9')">YES!</button>
+</div>
+
+<div class="slide" id="s8">
+  <h1>CAN I BE YOUR SUNDHARI KUTTY FOREVER?</h1>
+  <button onclick="next('s8','s9')">yes</button>
+  <button onclick="next('s8','s9')">YES!</button>
+</div>
+
+<div class="slide" id="s9">
+  <h1 class="lips">💋 mwahhhhhhhhh 💋</h1>
+  <button onclick="next('s9','s10')">pinney…</button>
+</div>
+
+<div class="slide" id="s10">
+  <p style="font-size:22px; max-width:80%; line-height:1.6;">
+    i'm so happy i met u shuttu<br>
+    i love you so much<br>
+    idk how to code and stuff but :)<br>
+    thats it
+  </p>
+</div>
+
+<script>
+function next(cur,nxt){
+  document.getElementById(cur).classList.remove("active");
+  document.getElementById(nxt).classList.add("active");
+}
+
+// fireworks generator
+for(let i=0;i<40;i++){
+  let f=document.createElement("div");
+  f.className="firework";
+  f.style.left=Math.random()*100+"vw";
+  f.style.animationDelay=Math.random()*2+"s";
+  document.body.appendChild(f);
+}
+</script>
+
+</body>
+</html>
